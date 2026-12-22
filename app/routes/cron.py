@@ -17,6 +17,6 @@ def _verify_cron_secret(authorization: str | None = Header(default=None)) -> Non
         raise HTTPException(status_code=401, detail="Invalid cron secret")
 
 
-@router.post("/api/cron/scrape", dependencies=[Depends(_verify_cron_secret)])
+@router.api_route("/api/cron/scrape", methods=["GET", "POST"], dependencies=[Depends(_verify_cron_secret)])
 def scrape_batch(db: Session = Depends(get_db)):
     return run_batch(db)
